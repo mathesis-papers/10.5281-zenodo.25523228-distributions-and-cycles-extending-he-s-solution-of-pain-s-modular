@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Distributions and cycles extending He's solution of Pain's modular Ackermann Conjecture 2.5},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Sharp thresholds modulo powers of two; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Distributions and cycles extending He's solution\\of Pain's modular Ackermann Conjecture~2.5}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend He's capping argument (10 December 2026, \cite{he},
+abstract) for Pain's Conjecture~2.5 (arXiv:2603.25677v2, \S2.3, p.~4)
+to compute the output and first hitting time distributions at depth
+$m\ge3$ modulo $2^k$ for $k\ge3$. He's threshold formula \cite{he}
+and Pain's depth-three calculation \cite[Theorem~2.3]{pain} give
+the sharp common threshold $k-3$. For arbitrary moduli, nested row
+images give a cycle bound and show that total variation distance
+from uniform cannot decrease with depth.
+\end{abstract}
+
+\section{Absorption and the classical row}
+
+Pain proved absorption at depth three \cite[Theorem~2.3, p.~3]{pain}.
+Pain's conjecture reads \cite[Conjecture~2.5, p.~4]{pain}
+\begin{quote}
+Let $k\ge3$, $N=2^k$, and $c=2^k-3$. For every fixed depth $m\ge3$,
+there exists a threshold $\tau(m,k)\le k$ such that for all
+$n\ge\tau(m,k)$: $A_N(m,n)=c$.
+\end{quote}
+He \cite{he} gives the entire row by clipping the classical function.
+The inputs below the threshold determine both the distribution
+and the time to reach the fixed point.
+
+Write $\mathbb N=\{0,1,\ldots\}$ and let $\operatorname{res}_N$ take
+least nonnegative residues modulo $N\ge2$. Following
+\cite[Definition~2.1, p.~2]{pain}, define $A_N$ on $\mathbb N^2$ by
+\[
+\begin{aligned}
+ A_N(0,n)&=\operatorname{res}_N(n+1),\\
+ A_N(m+1,0)&=A_N(m,1),\\
+ A_N(m+1,n+1)&=A_N(m,A_N(m+1,n)).
+\end{aligned}
+\]
+The external input $n$ ranges over all natural numbers, even when
+$n\ge N$. The classical function $A$ uses the same recursion with
+$A(0,n)=n+1$. Put $F_m(n)=A(m,n)$ and $B_m(n)=A_N(m,n)$.
+For either family $H=F,B$ the recursion reads
+\[
+ H_{m+1}(n)=H_m^{\,n+1}(1),
+\]
+where superscripts denote iteration and the zeroth iterate is the identity.
+
+\begin{theorem}[He \cite{he}]\label{main}
+Let $k\ge3$, $N=2^k$ and $c=N-3$. Write $B_m(n)=A_N(m,n)$ for the modular row
+and $F_m(n)=A(m,n)$ for the classical row. For $m\ge3$ and $n\in\mathbb N$,
+\[
+ B_m(n)=\min\{F_m(n),c\}=\operatorname{res}_N(F_m(n)).
+\]
+The least $\tau\in\mathbb N$ for which $B_m(n)=c$ for all $m\ge3$
+and all $n\ge\tau$ is $k-3$.
+\end{theorem}
+
+\newpage
+\begin{proof}
+First, each $F_m$ is strictly increasing and $F_m(x)>x$.
+This holds for $F_0$. If $F_m(x)>x$, its orbit from $1$ increases by
+at least one per step. Hence $F_{m+1}$ is strictly increasing and
+$F_{m+1}(n)\ge n+2$. Moreover $F_m^n(1)\ge n+1$, so
+$F_{m+1}(n)=F_m(F_m^n(1))>F_m(n)$.
+
+At depths one and two the classical rows are $n+2$ and $2n+3$,
+by iterating the shifts by one and two from $1$. The modular rows
+are their residues since addition respects congruences. The next row
+starts at $5$ (reduced modulo $N$ for $B_3$) and follows $x\mapsto 2x+3$, with reduction in the
+modular case. Adding three turns this step into doubling, so
+\[
+ F_3(n)=2^{n+3}-3,\qquad B_3(n)=\operatorname{res}_N(F_3(n)).
+\]
+For $n<k-3$ this value is strictly below $c$. For $n\ge k-3$ the
+power of two is divisible by $N$ and $F_3(n)\ge c$. This proves
+the formula at depth three, including $k=3$.
+
+Set $P(x)=\min\{x,c\}$ and suppose $B_m=P\circ F_m=\operatorname{res}_N\circ F_m$ for some $m\ge3$.
+Since $F_m(c)>c$, monotonicity gives
+\[
+ B_m(P(x))=P(F_m(x)).
+\]
+Indeed, $P(x)=x$ below $c$, and both sides equal $c$ at and above it.
+As $P(1)=1$, iteration gives $B_{m+1}(n)=P(F_{m+1}(n))$.
+For the final reduction, write $F_{m+1}(n)=F_m(y)$ with
+$y=F_m^n(1)$. The induction hypothesis at this \emph{classical}
+argument gives $\operatorname{res}_N(F_m(y))=P(F_m(y))$.
+This completes the induction and extends \cite[Proposition~5.2, p.~6]{pain}.
+
+Finally $F_m(n)\ge F_3(n)$ for $m\ge3$, so $k-3$ works at every
+depth. Every smaller natural input fails already at depth three.
+\end{proof}
+
+\section{Individual thresholds}
+
+In the following result we reformulate He's threshold for the next
+row using the $n$-fold iterate $F_m^n(1)$.
+
+\begin{corollary}[He \cite{he}]\label{thresholds}
+Let $k,m\ge3$, $N=2^k$ and $c=N-3$. For the classical row $F_m=A(m,\cdot)$,
+the least input $t_m$ from which $A_N(m,\cdot)$ is constantly $c$ satisfies
+\[
+ t_m=\min\{n\ge0:F_m(n)\ge c\},\quad t_3=k-3,\quad
+ t_{m+1}=\min\{n\ge0:F_m^n(1)\ge t_m\}.
+\]
+In particular $t_{m+1}\le\max\{0,t_m-1\}$, hence $t_m\le\max\{0,k-m\}$.
+\end{corollary}
+\begin{proof}
+The first two assertions follow from strict increase and
+Theorem~\ref{main}. Since $F_{m+1}(n)=F_m(F_m^n(1))$, the outer
+application reaches $c$ or more exactly when its input reaches $t_m$
+or more. Now use $F_m^n(1)\ge n+1$.
+\end{proof}
+
+For example, modulo $16$ the depth-three row begins $5,13,13,\ldots$
+as in \cite[Example~2.1, p.~4]{pain}. Already at depth four the
+entire row is $13$ \cite{he}, since $t_3=1$.
+
+More generally, put $a_0=4$ and $a_{j+1}=2^{a_j}$. Adding three
+to $F_3(x)$ gives $2^{x+3}$, hence $F_3^j(1)+3=a_j$ by induction.
+Corollary~\ref{thresholds} now gives
+\[
+ t_4=\min\{j\ge0:a_j\ge k\}.
+\]
+For instance, $a_1=16$ and $a_2=65536$, so for $k=64$ the threshold
+drops from $61$ to $2$ in one step.
+
+\newpage
+\section{Distribution and cycles}
+
+\begin{corollary}\label{law}
+Let $k,m\ge3$, $N=2^k$, $c=N-3$, $B_m=A_N(m,\cdot)$ and $F_m=A(m,\cdot)$.
+For $X$ uniform with law $u$ on $R_N=\{0,\ldots,N-1\}$, let $\mu$ be the
+law of $B_m(X)$ and $T$ the first time the orbit from $X$ hits $c$,
+counting the start as time zero. Put $h_j=\min\{x\ge0:F_m^j(x)\ge c\}$
+for $j\ge1$ and $t_m=h_1$. Then
+\[
+ \mu(c)=1-\frac{t_m}{N},\qquad
+ \|\mu-u\|_{\rm TV}=1-\frac{t_m+1}{N},\qquad
+ \Pr(T>j)=\frac{h_j}{N}\quad(j\ge1).
+\]
+The largest first hitting time is $1+\min\{j\ge0:F_m^j(0)\ge t_m\}$.
+The value $B_m(n)$ depends only on $n\bmod N$ exactly when $t_m=0$.
+\end{corollary}
+\begin{proof}
+Each input below $t_m$ gives a distinct output below $c$, of mass
+$1/N$. All other inputs give $c$. Total variation is the positive
+excess $\mu(c)-1/N$. By He's clipping identity \cite{he}, iterated
+$j\ge1$ times, $B_m^j(x)=\min\{F_m^j(x),c\}$. Since $c$ is fixed,
+$T>j$ exactly when $X<h_j$ by strict increase of $F_m^j$.
+Here $0\le h_j\le c$ and $\Pr(T=0)=1/N$. The slowest start is zero.
+It hits by step $j+1$ exactly when $F_m^j(0)\ge t_m$, which eventually
+holds since $F_m(x)>x$. Finally, if $t_m>0$, inputs $0$ and $N$
+disagree. Otherwise the row is constant.
+\end{proof}
+
+Thus the lower bound of \cite[Corollary~2.4, p.~3]{pain} is exact at
+depth three. The distance tends to one uniformly for $m\ge3$, since
+$t_m+1\le k-2$. This quantifies the failure of equidistribution
+discussed in \cite[\S4]{pain} at every such depth, including depth four
+\cite[Remark~2.7, Conjectures~2.8 and~4.2, pp.~4, 8]{early}.
+As He observes \cite{he}, the sole cycle has length one, which answers \cite[Problem~2.9, p.~4]{early}
+for these moduli and depths.
+
+This also characterizes descent in \cite[Remark~2.1, p.~2]{pain}.
+Pain revised the distribution discussion in version two. The predictions
+\emph{approaches the uniform distribution} and \emph{near-uniform
+distribution} in the earlier version fail in total variation. For
+$k=8,10,12$ we have $t_4=1$, so even among $0\le n\le50$ exactly
+50 of 51 outputs equal $c$ \cite[Table~1, p.~8]{early}.
+
+\begin{corollary}
+Let $N=2^k$, $k\ge3$, $c=N-3$ and $F_m=A(m,\cdot)$. The first
+constant depth of $A_N$ is $\min\{m\ge3:F_m(0)+3\ge N\}$. Rows $m,m+1$
+for $m\ge3$ agree on exactly $N-t_m$ inputs in $\{0,\ldots,N-1\}$,
+where $t_m=\min\{n:F_m(n)\ge c\}$. Under any succession of rows
+of depth at least three, every start in this set reaches $c$ within
+the worst hitting time at depth three.
+\end{corollary}
+\begin{proof}
+Rows zero through two vary by their formulas. Thereafter constancy
+means $t_m=0$, which occurs by depth $k$. Below $t_m$ the smaller of
+the two classical values is below $c$, so clipping preserves strict
+inequality. Elsewhere both outputs are $c$. Finally every such map
+dominates $B_3$ and takes values at most $c$. By monotonicity of $B_3$,
+after $j$ steps the value is at least $B_3^j(0)$.
+\end{proof}
+
+For the stabilization question of Froemke and Grossman \cite{fg},
+this gives entry $2^k$ of A352196 \cite{oeis} for $k\ge3$. It also gives
+one measure of adjacent-level dependence \cite[\S6, p.~11]{early}.
+A varying depth need not vary the output \cite[Proposition~2.11]{early}.
+At input $k$ all these rows agree. When both terms of the exclusive-or
+in \cite[\S3]{pain} have depths at least three and arguments at least
+$k-3$, the result is $c\oplus c=0$. The early assertion
+\emph{not related by any affine transformation} \cite[Proposition~2.4,
+p.~2]{early} fails for $B_2\equiv2B_1-1\pmod N$.
+
+\newpage
+\section{A cycle bound for every modulus}
+
+Problem~2.9 of \cite[p.~4]{early} asks for bounds on cycle lengths
+in terms of depth and modulus.
+
+\begin{theorem}
+For $N=2^a q\ge2$ with $q$ odd, put $d=\operatorname{ord}_q(2)$,
+the multiplicative order of $2$ modulo $q$, with $d=1$ for $q=1$.
+Let $u$ be uniform on $R_N=\{0,\ldots,N-1\}$, $B_m=A_N(m,\cdot)$,
+$S_m=B_m(R_N)$, $s_m=|S_m|$, and $\mu_m$ the law of $B_m(X)$
+for $X$ of law $u$. For every $m\ge0$,
+\[
+ S_{m+1}\subseteq S_m,\qquad
+ \|\mu_m-u\|_{\rm TV}=1-s_m/N.
+\]
+Every cycle of $B_m$ has length at most $s_m$. For $m\ge3$,
+\[
+ s_m\le s_3=\max(0,a-3)+d.
+\]
+\end{theorem}
+\begin{proof}
+Each $B_{m+1}(n)$ is $B_m$ applied to a representative. Every point
+in a cycle has a predecessor, so also lies in $S_m$. Every point of
+$S_m$ has mass at least $1/N$. Thus the total deficit from uniform
+is exactly the mass that uniform measure assigns to the missing points.
+
+By the third-row formula, two indices $0\le i<j$ give the same
+output exactly when $2^a q$ divides $2^{i+3}(2^{j-i}-1)$. The second
+factor is odd. Hence the conditions are $i+3\ge a$ and $d\mid j-i$.
+This gives $\max(0,a-3)$ distinct initial values followed by $d$
+distinct periodic values. All appear on $R_N$, since the first
+repeat must occur by index $N$ by the pigeonhole principle.
+\end{proof}
+
+Thus distance from uniform is nondecreasing in depth for every modulus.
+For example, at $N=13$ the order is 12 since $2^6\equiv-1$ and
+$2^4\equiv3$, so the distance at depth three is $1/13$.
+For $N=2^k$ the cycle length for $m\ge3$ is exactly one, also for
+$k=1,2$ by $s_3=1$. At depth two the coordinate $x+3$ doubles, so
+every representative reaches $-3\bmod 2^k$. At depths zero and one
+the shifts have periods $N$ and $N/\gcd(2,N)$, respectively.
+
+\paragraph{The unshifted exponential.}
+For $k\ge1$ put $b_0=0$, $b_{i+1}=2^{b_i}$ and
+$r=\min\{i:b_i\ge k\}$. The map $x\mapsto 2^x\bmod 2^k$ increases
+strictly below $k$ and sends every larger or equal input to zero.
+Thus its unique cycle is $b_0,\ldots,b_r$, of length $r+1\le k+1$.
+Every positive start reaches zero in at most $k$ steps. This proves
+the bounds of \cite[Theorem~5.1, p.~5]{pain}. The earlier wording
+\emph{after at most two iterations} \cite[Theorem~5.1, p.~9]{early}
+fails for $k=9$, since $3\mapsto8\mapsto256\mapsto0$ first meets
+the cycle $0,1,2,4,16$ at zero. Modulo 16 the cycle is $0,1,2,4$
+\cite[Examples 5.1--5.2, pp.~9--10]{early}. The map iterated for
+$B_4$ is $B_3$, with its fixed point $13$ modulo 16.
+
+\newpage
+\section{Verification}
+
+In \href{https://github.com/the-omega-institute/trureturing/blob/cc2b9d7054213d280c967d4c387cc952d62b2318/D5/S3/Arith/Congruence/PainAckermann.lean}{\texttt{PainAckermann.lean}},
+\texttt{row} defines $A_N$ and \texttt{row\_three} gives the exponential
+residue formula. For $k,m\ge3$, \texttt{row\_threshold} proves strict
+growth over the input below $k-3$ and absorption thereafter.
+The declarations \texttt{least\_threshold} and
+\texttt{pain\_conjecture\_2\_5} prove uniform minimality and Pain's
+existence claim, respectively. The capping and final reduction identities
+at higher depths and the results of Sections~2--4 have written proofs here.
+The accompanying Python program checks finite instances of the
+recursion, thresholds, distributions and dynamics using the capped
+third row in place of large classical towers.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{pain} J.-C. Pain, \emph{Modular Ackermann maps and hierarchical
+structures}, 9 June 2026. \href{https://arxiv.org/pdf/2603.25677v2}{arXiv:2603.25677v2}.
+\bibitem{early} J.-C. Pain, \emph{Modular Ackermann maps and hierarchical
+hash constructions}, 26 March 2026. \href{https://arxiv.org/pdf/2603.25677v1}{arXiv:2603.25677v1}.
+\bibitem{he} Z. He, \emph{Exact saturation of modular Ackermann rows},
+10 December 2026. \href{https://doi.org/10.5281/zenodo.25039213}{doi:10.5281/zenodo.25039213}.
+The \href{https://openalex.org/W7250272163}{indexed abstract}
+gives the formula, its proof by clipping and the cycle conclusion.
+The Zenodo record has been removed.
+\bibitem{fg} J. Froemke and J. W. Grossman,
+\emph{A mod-$n$ Ackermann Function, or What's So Special About 1969?}
+Amer. Math. Monthly \textbf{100} (1993), no.~2, 180--183.
+\href{https://doi.org/10.1080/00029890.1993.11990386}{doi:10.1080/00029890.1993.11990386}.
+\bibitem{oeis} N. J. A. Sloane, \href{https://oeis.org/A352196}{A352196},
+\emph{$a(n)$ = number of steps for the standard mod-$n$ Ackermann function
+to stabilize to a set consisting of only one value, or $-1$ if it does
+not stabilize.} The On-Line Encyclopedia of Integer Sequences,
+accessed 20 December 2026.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

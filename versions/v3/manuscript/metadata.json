@@ -1,0 +1,23 @@
+{
+  "id": "pain-modular-ackermann-conjecture-2-5",
+  "revision": 3,
+  "problem_ids": [
+    "pain-modular-ackermann-conjecture-2-5"
+  ],
+  "topic": "Pain’s Conjecture 2.5 on universal threshold absorption modulo powers of two",
+  "title": "Distributions and cycles extending He's solution of Pain's modular Ackermann Conjecture 2.5",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We extend He's capping argument (10 December 2026, indexed abstract) for Pain's Conjecture 2.5 (arXiv:2603.25677v2, §2.3, p. 4) to compute the output and first hitting time distributions at depth m ≥ 3 modulo 2^k for k ≥ 3. He's threshold formula and Pain's depth-three calculation (Theorem 2.3) give the sharp common threshold k − 3. For arbitrary moduli, nested row images give a cycle bound and show that total variation distance from uniform cannot decrease with depth.",
+  "summary": "Let t_m be the least input from which the modular Ackermann row at depth m ≥ 3 is constantly 2^k − 3, for k ≥ 3. By He's clipping formula, each of the t_m earlier inputs gives a distinct smaller output. Iteration gives the entire first hitting time distribution. For N = 2^a q ≥ 2 with q odd, the third row has max(0,a − 3) + ord_q(2) distinct outputs, taking order 1 for q = 1. This bounds every cycle length from depth three onwards.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/cc2b9d7054213d280c967d4c387cc952d62b2318/D5/S3/Arith/Congruence/PainAckermann.lean"
+}

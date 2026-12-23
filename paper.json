@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 73958,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "a51c1c74969a13b30c62ff027fec829e1765da3e501fa6a3e287c930cfe2db2c",
+      "sha256": "a51c1c74969a13b30c62ff027fec829e1765da3e501fa6a3e287c930cfe2db2c"
+    },
+    "source": {
+      "bytes": 9403,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "f8c3a08874f267a7c36722d98dc950187362071c91ce4da215a31b5d8b78474e",
+      "sha256": "f8c3a08874f267a7c36722d98dc950187362071c91ce4da215a31b5d8b78474e"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend He's capping argument (10 December 2026, indexed abstract) for Pain's Conjecture 2.5 (arXiv:2603.25677v2, §2.3, p. 4) to compute the output and first hitting time distributions at depth m ≥ 3 modulo 2^k for k ≥ 3. He's threshold formula and Pain's depth-three calculation (Theorem 2.3) give the sharp common threshold k − 3. For arbitrary moduli, nested row images give a cycle bound and show that total variation distance from uniform cannot decrease with depth.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": "10.5281/zenodo.25523228",
+    "current_version": 3,
+    "doi": "10.5281/zenodo.25523229",
+    "kind": "note",
+    "lean_source": {
+      "revision": "cc2b9d7054213d280c967d4c387cc952d62b2318",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/cc2b9d7054213d280c967d4c387cc952d62b2318/D5/S3/Arith/Congruence/PainAckermann.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 73958,
+      "sha256": "a51c1c74969a13b30c62ff027fec829e1765da3e501fa6a3e287c930cfe2db2c",
+      "url": "/api/v1/collected-papers/pain-modular-ackermann-conjecture-2-5/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-22T19:40:29.268203831Z",
+    "record": "pain-modular-ackermann-conjecture-2-5",
+    "repository_name": "10.5281-zenodo.25523228-distributions-and-cycles-extending-he-s-solution-of-pain-s-modular",
+    "source": {
+      "bytes": 9403,
+      "sha256": "f8c3a08874f267a7c36722d98dc950187362071c91ce4da215a31b5d8b78474e",
+      "url": "/api/v1/collected-papers/pain-modular-ackermann-conjecture-2-5/files/source?version=3"
+    },
+    "title": "Distributions and cycles extending He's solution of Pain's modular Ackermann Conjecture 2.5",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-22T19:40:29.268203831Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "pain-modular-ackermann-conjecture-2-5"
+  }
+}
